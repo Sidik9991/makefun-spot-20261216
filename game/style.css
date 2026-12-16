@@ -1,0 +1,33 @@
+/* style.css — the page around the stage: deep ink, centred canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #10142a;
+  color: #f6ead2;
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+main { width: min(1280px, 100vw); padding: 10px; }
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.note {
+  text-align: center;
+  color: #a9b2d4;
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 12px 24px 4px;
+}
+body.shot { align-items: flex-start; }
+body.shot main { width: 1280px; padding: 0; }
+body.shot canvas { border-radius: 0; box-shadow: none; }
+body.shot .note { display: none; }
