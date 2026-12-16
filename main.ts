@@ -1,7 +1,8 @@
 // ALMOST, IN INK — a paper-theatre spot-the-difference game (Node 22, standard library only).
 // The game itself is this directory's game/ folder: plain static files a desktop browser loads
-// offline (game/index.html and its ES modules, no library and no network request) staging eight
-// hand-cut paper dioramas, each shown as twin panels hiding nine fair differences (72 in all),
+// offline (game/index.html and its ES modules, no library and no network request) staging 32
+// paper plates — eight hand-cut dioramas (nine lies each) and the atelier's 24 touring plates
+// (sixteen lies each), 456 fair differences in all, each shown as twin panels,
 // with a brass magnifier, firefly hints, a keyboard reticle and a three-mistake curtain. This
 // program hands the entry in: it copies game/ and screenshots/ from beside this file to /output
 // and writes /output/dossier.json, the summary the judge reads, with the vendored make.fun
@@ -43,7 +44,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
-  console.log('ALMOST, IN INK: dossier.json written (8 dioramas, 72 differences)');
+  console.log('ALMOST, IN INK: dossier.json written (32 plates, 456 differences)');
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The

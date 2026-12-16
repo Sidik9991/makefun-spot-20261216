@@ -23,7 +23,7 @@ export class Hunt {
     this.hintUntil = 0;
     this.timeLeft = this.scene.time;
     this.status = "playing"; // playing | cleared | failed
-    this.message = `Nine lies hide in ${this.scene.name}. Find them all.`;
+    this.message = `${this.scene.diffs.length} lies hide in ${this.scene.name}. Find them all.`;
     this.lastMark = null;
     this.hintCursor = 0;
   }

@@ -1,6 +1,1 @@
-[
-  { "name": "1-observatory-hunt.jpg", "query": "?shot=1" },
-  { "name": "2-train-lens.jpg", "query": "?shot=2" },
-  { "name": "3-bookshop-hunt.jpg", "query": "?shot=3" },
-  { "name": "4-reef-hunt.jpg", "query": "?shot=4" }
-]
+[{"name":"1-observatory-hunt.jpg","query":"?shot=1"},{"name":"2-train-lens.jpg","query":"?shot=2"},{"name":"3-bookshop-hunt.jpg","query":"?shot=3"},{"name":"4-gullrock-hunt.jpg","query":"?shot=4"}]

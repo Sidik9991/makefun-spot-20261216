@@ -60,7 +60,7 @@ export function draw(g, hunt, view, now) {
   text(g, "ALMOST, IN INK", 20, 34, 33, CREAM, "left", 800);
   text(g, "a paper-theatre hunt · every scene hides its twin's lies", 21, 63, 15.5, "#c9b896", "left", 400, "Georgia, serif");
   const scene = hunt.scene;
-  text(g, `${hunt.sceneIdx + 1} / 8 — ${scene.name}`, 640, 30, 24, "#f2d492");
+  text(g, `${hunt.sceneIdx + 1} / ${SCENES.length} — ${scene.name}`, 640, 30, 24, "#f2d492");
   text(g, scene.sub, 640, 56, 15, "#a9b2d4", "center", 400);
   // score / clock / hints, right
   text(g, `SCORE ${hunt.score}`, 1260, 28, 21, CREAM, "right", 800);
@@ -146,7 +146,7 @@ export function draw(g, hunt, view, now) {
   g.fillStyle = "rgba(13,17,34,0.88)";
   g.beginPath(); g.roundRect(bx - 52, by + 52, 104, 74, 12); g.fill();
   g.strokeStyle = "rgba(246,234,210,0.35)"; g.lineWidth = 1.6; g.stroke();
-  text(g, `${hunt.found.size} / 9 found`, bx, by + 68, 15, CREAM, "center", 700);
+  text(g, `${hunt.found.size} / ${scene.diffs.length} found`, bx, by + 68, 15, CREAM, "center", 700);
   // mistake pips under the badge
   for (let i = 0; i < 3; i++) {
     g.fillStyle = i < hunt.mistakes ? RED : "rgba(246,234,210,0.3)";
@@ -193,24 +193,30 @@ export function draw(g, hunt, view, now) {
       640, PANEL_Y + 254, 19, CREAM, "center", 400);
   }
 
-  // footer: scene tabs + message + controls
+  // footer: a window of eight scene tabs around the current plate (the
+  // company runs to 32), plus message + controls
   const tabY = 640;
   const SHORT = ["Observatory", "Night Train", "Cable Car", "Balloon Fair", "Rooftop", "Oasis", "Bookshop", "Sunken Tower"];
-  SCENES.forEach((s, i) => {
-    const tx = 16 + i * 112;
+  const winStart = Math.max(0, Math.min(SCENES.length - 8, hunt.sceneIdx - 3));
+  for (let k = 0; k < 8; k++) {
+    const i = winStart + k;
+    const s = SCENES[i];
+    const tx = 16 + k * 112;
     const active = i === hunt.sceneIdx;
     g.fillStyle = active ? "#8e2f26" : "rgba(246,234,210,0.09)";
     g.beginPath(); g.roundRect(tx, tabY, 104, 30, 7); g.fill();
     if (active) { g.strokeStyle = GOLD; g.lineWidth = 2; g.stroke(); }
-    text(g, `${i + 1} ${hunt.cleared.has(i) ? "✓ " : ""}${SHORT[i]}`,
+    text(g, `${i + 1} ${hunt.cleared.has(i) ? "✓ " : ""}${SHORT[i] ?? s.short}`,
       tx + 52, tabY + 16, 12.5, active ? CREAM : "#a9b2d4", "center", 700);
-  });
+  }
   text(g, "M lens · H hint · N next · R retry",
     1264, tabY + 16, 14.5, "#8d97bd", "right", 400);
   text(g, hunt.message, 640, 700, 19, CREAM, "center", 700);
-  // progress dots
-  for (let i = 0; i < 9; i++) {
+  // progress dots, one per lie in this scene
+  const nd = scene.diffs.length;
+  const gap = nd > 9 ? 15 : 22;
+  for (let i = 0; i < nd; i++) {
     g.fillStyle = i < hunt.found.size ? GOLD : "rgba(246,234,210,0.22)";
-    g.beginPath(); g.arc(640 - 88 + i * 22, 676, 6, 0, 7); g.fill();
+    g.beginPath(); g.arc(640 - ((nd - 1) * gap) / 2 + i * gap, 676, nd > 9 ? 4.6 : 6, 0, 7); g.fill();
   }
 }
